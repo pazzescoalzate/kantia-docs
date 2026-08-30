@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* ---- Tokens de marca KantiA ---- */
+@theme {
+  --color-kantia-50: #eef2ff;
+  --color-kantia-100: #e0e7ff;
+  --color-kantia-200: #c7d2fe;
+  --color-kantia-500: #2563eb;
+  --color-kantia-600: #1d4ed8;
+  --color-kantia-700: #1e40af;
+
+  --color-ink: #12131a;
+  --color-ink-2: #3d4152;
+  --color-ink-3: #6b7080;
+  --color-line: #e6e8f2;
+
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  font-size: 1.0625rem; /* 17px — cuerpo más grande */
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* scroll offset para anclas con header sticky */
+:target {
+  scroll-margin-top: 90px;
+}

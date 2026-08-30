@@ -37,7 +37,7 @@ export default function TableOfContents({ items = [] }) {
   return (
     <aside className="hidden w-60 shrink-0 py-14 pr-8 xl:block">
       <div className="sticky top-20">
-        <p className="mb-4 flex items-center gap-2 text-[0.8rem] font-semibold text-ink-2">
+        <p className="mb-4 flex items-center gap-2 text-small font-medium text-ink-2">
           <Menu02 className="h-4 w-4 text-ink-3" />
           En esta página
         </p>
@@ -52,7 +52,7 @@ export default function TableOfContents({ items = [] }) {
                   className={[
                     "-ml-px block border-l-2 py-1 pl-4 text-sm transition",
                     isActive
-                      ? "border-kantia-500 font-semibold text-kantia-600"
+                      ? "border-primary-500 font-semibold text-primary-500"
                       : "border-transparent text-ink-3 hover:border-line hover:text-ink",
                   ].join(" ")}
                 >

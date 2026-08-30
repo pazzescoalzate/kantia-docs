@@ -19,16 +19,14 @@ export default function Page({ data }) {
   return (
     <article className="mx-auto max-w-3xl">
       {/* Ícono destacado sobre el título */}
-      <span className="mb-5 grid h-12 w-12 place-items-center rounded-xl border border-line bg-white text-kantia-500 shadow-[0_1px_3px_rgba(16,24,40,0.1),0_1px_2px_rgba(16,24,40,0.06)]">
+      <span className="mb-5 grid h-12 w-12 place-items-center rounded-xl border border-line bg-white text-primary-500 shadow-[0_1px_3px_rgba(16,24,40,0.1),0_1px_2px_rgba(16,24,40,0.06)]">
         <HeadIcon className="h-6 w-6" />
       </span>
 
       {/* Título + lede */}
-      <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
-        {data.title}
-      </h1>
+      <h1 className="text-h1 tracking-tight">{data.title}</h1>
       {data.lede && (
-        <p className="mt-5 text-xl leading-relaxed text-ink-2">{data.lede}</p>
+        <p className="mt-5 text-base leading-[1.6] text-ink-2">{data.lede}</p>
       )}
 
       {/* Bloques. Se inserta un divisor punteado sutil antes de cada

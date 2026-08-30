@@ -29,9 +29,9 @@ export default function Sidebar({ nav, mobileOpen, onNavigate }) {
                   onClick={onNavigate}
                   className={({ isActive }) =>
                     [
-                      "flex items-center gap-3.5 rounded-lg px-3.5 py-2.5 text-[0.975rem] transition",
+                      "flex items-center gap-3.5 rounded-lg px-3.5 py-2.5 text-base transition",
                       isActive
-                        ? "bg-kantia-50 font-semibold text-kantia-600"
+                        ? "bg-primary-50 font-semibold text-primary-500"
                         : "text-ink-2 hover:bg-gray-50 hover:text-ink",
                     ].join(" ")
                   }
@@ -41,7 +41,7 @@ export default function Sidebar({ nav, mobileOpen, onNavigate }) {
                       <Icon
                         className={[
                           "h-5.5 w-5.5 shrink-0 transition",
-                          isActive ? "text-kantia-500" : "text-ink-3/80",
+                          isActive ? "text-primary-500" : "text-ink-3/80",
                         ].join(" ")}
                       />
                       {item.label}

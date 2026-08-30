@@ -27,7 +27,7 @@ export const CONTENT = {
         type: "section",
         id: "objetivo-del-manual",
         heading: "Objetivo del manual",
-        body: "Este manual está pensado para que cualquiera del equipo —o alguien externo que quiera aplicar el método a su producto— pueda entender y usar el sistema sin depender de una sola persona.",
+        body: "Este manual está pensado para que cualquiera del equipo, o alguien externo que quiera aplicar el método a su producto, pueda entender y usar el sistema sin depender de una sola persona.",
       },
       {
         type: "list",
@@ -41,7 +41,7 @@ export const CONTENT = {
         type: "section",
         id: "que-es-todo-esto",
         heading: "¿Qué es todo esto?",
-        body: "Un usuario sintético es un perfil que simula a un tipo de usuario —el técnico de campo, el supervisor— construido a partir de investigación real. Le puedes preguntar cosas y responde como respondería ese usuario. No es una persona real y no la reemplaza: sirve para explorar y afinar una idea antes de llevarla a campo, cuando el tiempo de los usuarios reales es escaso.",
+        body: "Un usuario sintético es un perfil que simula a un tipo de usuario (el técnico de campo, el supervisor) construido a partir de investigación real. Le puedes preguntar cosas y responde como respondería ese usuario. No es una persona real y no la reemplaza: sirve para explorar y afinar una idea antes de llevarla a campo, cuando el tiempo de los usuarios reales es escaso.",
       },
       {
         type: "callout",
@@ -54,7 +54,7 @@ export const CONTENT = {
         id: "los-5-modulos",
         heading: "Los 5 módulos",
         cards: [
-          { to: "usar", icon: "Cursor02", title: "Usar", desc: "Preguntarle a un arquetipo. El más usado — empieza aquí.", tag: "Para todo el equipo" },
+          { to: "usar", icon: "Cursor02", title: "Usar", desc: "Preguntarle a un arquetipo. El más usado. Empieza aquí.", tag: "Para todo el equipo" },
           { to: "metodo", icon: "Lightbulb02", title: "Método", desc: "Cómo se hizo y por qué, con los errores para no repetirlos.", tag: "Para diseñadores" },
           { to: "construir", icon: "Tool02", title: "Construir", desc: "La receta para crear o actualizar un arquetipo.", tag: "Para mantenerlo" },
           { to: "calidad", icon: "CheckVerified01", title: "Calidad", desc: "Cómo aseguramos que lo que responde tiene respaldo real.", tag: "Confianza" },
@@ -76,7 +76,7 @@ export const CONTENT = {
         type: "section",
         id: "que-es-un-arquetipo",
         heading: "¿Qué es un arquetipo aquí?",
-        body: "Un usuario simulado: un perfil construido con lo que técnicos y supervisores reales nos han contado en años de investigación. Le preguntas cosas y responde como respondería ese tipo de usuario. No es una persona real y no reemplaza hablar con una — es para explorar y afinar una idea antes de llevarla a campo.",
+        body: "Un usuario simulado: un perfil construido con lo que técnicos y supervisores reales nos han contado en años de investigación. Le preguntas cosas y responde como respondería ese tipo de usuario. No es una persona real y no reemplaza hablar con una: es para explorar y afinar una idea antes de llevarla a campo.",
       },
       {
         type: "callout",
@@ -95,7 +95,7 @@ export const CONTENT = {
         items: [
           { title: "Técnico de campo", desc: "El que ejecuta las órdenes en la calle. → [link al proyecto]" },
           { title: "Supervisor operativo", desc: "El que coordina y vigila que todo se cumpla. → [link al proyecto]" },
-          { title: "Gerente de operaciones", desc: "Solo como contexto — no está construido a fondo, úsalo con cuidado. → [link]" },
+          { title: "Gerente de operaciones", desc: "Solo como contexto: no está construido a fondo, úsalo con cuidado. → [link]" },
         ],
       },
       {
@@ -108,13 +108,13 @@ export const CONTENT = {
         type: "example",
         label: "Ejemplo",
         you: "Estás en campo cerrando una orden y la app te pide un dato que no tienes. ¿Qué haces?",
-        them: "Responde desde lo que hacen los técnicos reales —buscar alternativa, llamar al supervisor, dejarlo pendiente— y dice por qué, citando de dónde sale.",
+        them: "Responde desde lo que hacen los técnicos reales (buscar alternativa, llamar al supervisor, dejarlo pendiente) y dice por qué, citando de dónde sale.",
       },
       {
         type: "callout",
         variant: "warn",
         title: "Evita",
-        body: "Preguntas que lo obligan a inventar (algo de lo que no hay datos). Si no hay respaldo, dirá “Sin datos” — y eso está bien, es honesto.",
+        body: "Preguntas que lo obligan a inventar (algo de lo que no hay datos). Si no hay respaldo, dirá “Sin datos”, y eso está bien, es honesto.",
       },
       {
         type: "section",
@@ -127,7 +127,7 @@ export const CONTENT = {
         items: [
           { level: "Alto", tone: "hi", desc: "Palabras textuales de un usuario real. Puedes confiar." },
           { level: "Medio", tone: "mid", desc: "Deducido del contexto. Razonable, pero verifica si es clave." },
-          { level: "Sin datos", tone: "lo", desc: "No hay respaldo. No lo tomes como verdad — ahí falta investigar." },
+          { level: "Sin datos", tone: "lo", desc: "No hay respaldo. No lo tomes como verdad: ahí falta investigar." },
         ],
       },
       {
@@ -150,14 +150,14 @@ export const CONTENT = {
     icon: "Lightbulb02",
     breadcrumb: ["Documentación", "Método"],
     title: "Cómo se hizo, y por qué así",
-    lede: "Si quieres aplicar esto a tu propio producto, esto es lo que aprendimos. Incluye los errores que cometimos — para que no los repitas.",
+    lede: "Si quieres aplicar esto a tu propio producto, esto es lo que aprendimos. Incluye los errores que cometimos, para que no los repitas.",
     toc: ["La idea de fondo", "El proceso en 3 capas", "Los marcos", "En qué nos equivocamos"],
     blocks: [
       {
         type: "section",
         id: "la-idea-de-fondo",
         heading: "La idea de fondo",
-        body: "El usuario sintético no reemplaza al usuario real. Sirve para refinar una idea antes de ir a campo, cuando el tiempo de las personas reales es escaso. Y solo funciona si está anclado a datos reales: si lo construyes desde tu percepción, la IA te complace y te devuelve lo que quieres oír. Sin datos reales detrás, no es un usuario — es una suposición.",
+        body: "El usuario sintético no reemplaza al usuario real. Sirve para refinar una idea antes de ir a campo, cuando el tiempo de las personas reales es escaso. Y solo funciona si está anclado a datos reales: si lo construyes desde tu percepción, la IA te complace y te devuelve lo que quieres oír. Sin datos reales detrás, no es un usuario: es una suposición.",
       },
       {
         type: "section",
@@ -168,7 +168,7 @@ export const CONTENT = {
       {
         type: "pipeline",
         layers: [
-          { tag: "Bronce", tone: "b", title: "Dato crudo", desc: "Entrevistas, encuestas, pruebas — tal como salieron de campo. Viven en OneDrive." },
+          { tag: "Bronce", tone: "b", title: "Dato crudo", desc: "Entrevistas, encuestas, pruebas, tal como salieron de campo. Viven en OneDrive." },
           { tag: "Plata", tone: "s", title: "Estructura", desc: "Se extraen las señales de cada usuario (qué lo motiva, qué lo bloquea, cómo resuelve, qué es éxito), con un nivel de confianza cada una." },
           { tag: "Oro", tone: "g", title: "Arquetipo", desc: "El perfil consultable, en un proyecto de Claude. Lo que el equipo usa." },
         ],
@@ -187,8 +187,8 @@ export const CONTENT = {
       {
         type: "list",
         items: [
-          "Alan Cooper — los usuarios se agrupan por lo que quieren lograr y cómo se comportan, no por edad ni cargo. Por eso técnico y supervisor son arquetipos distintos: quieren cosas distintas.",
-          "Don Norman — se entiende al usuario en tres niveles: visceral (lo que siente al instante), conductual (cómo usa y qué lo frustra) y reflexivo (cómo la herramienta lo hace verse a sí mismo).",
+          "Alan Cooper: los usuarios se agrupan por lo que quieren lograr y cómo se comportan, no por edad ni cargo. Por eso técnico y supervisor son arquetipos distintos: quieren cosas distintas.",
+          "Don Norman: se entiende al usuario en tres niveles: visceral (lo que siente al instante), conductual (cómo usa y qué lo frustra) y reflexivo (cómo la herramienta lo hace verse a sí mismo).",
         ],
       },
       {
@@ -236,7 +236,7 @@ export const CONTENT = {
         type: "steps",
         items: [
           { title: "Guarda la fuente cruda", desc: "La grabación, transcripción o archivo original va a OneDrive (Bronce). Nunca se borra ni se edita." },
-          { title: "Conviértela a documento estructurado", desc: "Se transcribe y se ordena en un documento anónimo, con las secciones del perfil y marcando las citas textuales. Aquí validas tú — no lo dejes en automático." },
+          { title: "Conviértela a documento estructurado", desc: "Se transcribe y se ordena en un documento anónimo, con las secciones del perfil y marcando las citas textuales. Aquí validas tú. No lo dejes en automático." },
           { title: "Extrae las señales", desc: "Con la herramienta de procesamiento, saca las señales del conjunto de fuentes, separadas por arquetipo (técnico / supervisor), cada una con su nivel de confianza." },
           { title: "Verifica antes de subir", desc: "Contrasta cada cita contra su fuente original. Si algo no coincide o no tiene respaldo, no entra o se marca “Sin datos”." },
           { title: "Actualiza el arquetipo y versiona", desc: "Pega las señales nuevas en el proyecto de Claude. Anota la versión: si es señal nueva sube de versión; si solo refuerza algo, sube su confianza." },
@@ -277,7 +277,7 @@ export const CONTENT = {
         type: "section",
         id: "todo-tiene-fuente",
         heading: "Todo tiene fuente",
-        body: "Cada afirmación del arquetipo se puede rastrear a una fuente real. Si alguien pregunta “¿de dónde salió esto?”, siempre hay respuesta. Lo que no tiene respaldo, se marca “Sin datos” — no se disfraza de hallazgo.",
+        body: "Cada afirmación del arquetipo se puede rastrear a una fuente real. Si alguien pregunta “¿de dónde salió esto?”, siempre hay respuesta. Lo que no tiene respaldo, se marca “Sin datos”; no se disfraza de hallazgo.",
       },
       {
         type: "section",
@@ -296,13 +296,13 @@ export const CONTENT = {
         type: "section",
         id: "se-contrasta-con-la-realidad",
         heading: "Se contrasta contra la realidad",
-        body: "Para medir qué tan confiable es un arquetipo, se le hacen las mismas preguntas de una prueba real —a ciegas, sin darle los resultados— y se compara. El hallazgo honesto: el sintético anticipa dónde está el problema, pero no qué tan grave es. Dice dónde mirar; la prueba real mide cuánto duele.",
+        body: "Para medir qué tan confiable es un arquetipo, se le hacen las mismas preguntas de una prueba real (a ciegas, sin darle los resultados) y se compara. El hallazgo honesto: el sintético anticipa dónde está el problema, pero no qué tan grave es. Dice dónde mirar; la prueba real mide cuánto duele.",
       },
       {
         type: "section",
         id: "se-dicen-los-vacios",
         heading: "Se dicen los vacíos",
-        body: "Un arquetipo honesto declara lo que no sabe. Ejemplo real: no tenemos datos de técnicos contratistas, solo vinculados — así que el arquetipo lo dice en vez de inventarlo.",
+        body: "Un arquetipo honesto declara lo que no sabe. Ejemplo real: no tenemos datos de técnicos contratistas, solo vinculados, así que el arquetipo lo dice en vez de inventarlo.",
       },
       {
         type: "callout",
@@ -318,7 +318,7 @@ export const CONTENT = {
     icon: "SearchList",
     breadcrumb: ["Documentación", "Investigaciones"],
     title: "Las investigaciones",
-    lede: "Todo lo que alimentó a los usuarios sintéticos. Esta es la biblioteca del proyecto — la evidencia detrás de cada arquetipo.",
+    lede: "Todo lo que alimentó a los usuarios sintéticos. Esta es la biblioteca del proyecto: la evidencia detrás de cada arquetipo.",
     toc: ["Catálogo de fuentes", "Dónde vive cada cosa"],
     blocks: [
       {
@@ -336,7 +336,7 @@ export const CONTENT = {
           ["Formularios dinámicos", "Usabilidad", "Supervisor", { pill: "Alta", tone: "hi" }],
           ["Pruebas de campo", "Observación", "Técnico", { pill: "Alta", tone: "hi" }],
         ],
-        note: "Tabla de ejemplo — reemplazar con el listado real.",
+        note: "Tabla de ejemplo: reemplazar con el listado real.",
       },
       {
         type: "section",
@@ -355,7 +355,7 @@ export const CONTENT = {
         type: "callout",
         variant: "info",
         title: "Anonimato",
-        body: "Las fuentes estructuradas van sin nombres reales. La identidad de los participantes se protege — se usan roles, no personas.",
+        body: "Las fuentes estructuradas van sin nombres reales. La identidad de los participantes se protege: se usan roles, no personas.",
       },
     ],
   },

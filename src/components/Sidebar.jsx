@@ -22,10 +22,14 @@ export default function Sidebar({ nav, mobileOpen, onNavigate }) {
         <ul className="flex flex-col gap-1.5">
           {nav.map((item) => {
             const Icon = Icons[item.icon] || Icons.File02;
+            // La introducción vive en la raíz "/"; el resto en "/<id>".
+            const isHome = item.id === "introduccion";
+            const to = isHome ? "/" : `/${item.id}`;
             return (
               <li key={item.id}>
                 <NavLink
-                  to={`/${item.id}`}
+                  to={to}
+                  end={isHome}
                   onClick={onNavigate}
                   className={({ isActive }) =>
                     [

@@ -2,15 +2,29 @@ import { useLocation } from "react-router-dom";
 import { ChevronRight } from "@untitledui/icons";
 import logo from "../assets/logo.png";
 import { CONTENT } from "../data/content.js";
+import { INVESTIGACIONES } from "../data/investigaciones.js";
 
 // Header fijo (solo desktop). Barra horizontal de ancho completo, ~56px,
 // dividida en dos zonas: izquierda (ancho del sidebar) con logo + búsqueda,
 // derecha con el breadcrumb de la sección actual.
+function useBreadcrumb(pathname) {
+  // Investigaciones: catálogo (/investigaciones) y detalle (/investigaciones/:id).
+  if (pathname.startsWith("/investigaciones")) {
+    const parts = pathname.split("/").filter(Boolean);
+    if (parts.length >= 2) {
+      const inv = INVESTIGACIONES.find((x) => x.id === parts[1]);
+      return ["Documentación", "Investigaciones", inv ? inv.titulo : "Investigación"];
+    }
+    return ["Documentación", "Investigaciones"];
+  }
+  // Resto de módulos: se lee del contenido por la clave de la ruta.
+  const key = pathname.replace(/^\//, "") || "introduccion";
+  return CONTENT[key]?.breadcrumb || ["Documentación"];
+}
+
 export default function Header() {
   const { pathname } = useLocation();
-  const key = pathname.replace(/^\//, "") || "introduccion";
-  const data = CONTENT[key];
-  const breadcrumb = data?.breadcrumb || ["Documentación"];
+  const breadcrumb = useBreadcrumb(pathname);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 hidden h-14 border-b border-line bg-white md:flex">

@@ -66,21 +66,35 @@ const callout = ({ block }) => {
   );
 };
 
-const steps = ({ block }) => (
-  <div className="my-5 flex flex-col gap-3">
-    {block.items.map((s, i) => (
-      <div key={i} className="flex items-start gap-4 rounded-xl border border-line px-5 py-4">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary-50 font-mono text-small font-semibold text-primary-600">
-          {i + 1}
-        </span>
-        <div>
-          <h5 className="font-semibold">{s.title}</h5>
-          <p className="mt-0.5 text-ink-2">{s.desc}</p>
+const steps = ({ block, Icons }) => {
+  const Arrow = (Icons && Icons.ArrowUpRight) || (() => null);
+  return (
+    <div className="my-5 flex flex-col gap-3">
+      {block.items.map((s, i) => (
+        <div key={i} className="flex items-start gap-4 rounded-xl border border-line px-5 py-4">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary-50 font-mono text-small font-semibold text-primary-600">
+            {i + 1}
+          </span>
+          <div className="min-w-0">
+            <h5 className="font-semibold">{s.title}</h5>
+            <p className="mt-0.5 text-ink-2">{s.desc}</p>
+            {s.href && (
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-primary-200 bg-white px-3 py-1.5 text-small font-medium text-primary-600 transition hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+              >
+                Abrir arquetipo
+                <Arrow className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
         </div>
-      </div>
-    ))}
-  </div>
-);
+      ))}
+    </div>
+  );
+};
 
 const example = ({ block }) => (
   <div className="my-5 max-w-2xl overflow-hidden rounded-xl border border-line">
@@ -102,22 +116,41 @@ const confidence = ({ block }) => {
   };
   return (
     <div className="my-5 flex flex-wrap gap-3">
-      {block.items.map((c, i) => (
-        <div key={i} className="min-w-[180px] flex-1 rounded-xl border border-line px-4 py-3">
-          <p className={`font-semibold ${tone[c.tone]}`}>{c.level}</p>
-          <p className="mt-0.5 text-ink-2">{c.desc}</p>
-        </div>
-      ))}
+      {block.items.map((c, i) => {
+        // "Sin datos" no es un nivel de confianza sino la respuesta honesta
+        // cuando no hay respaldo: se distingue con borde punteado y fondo tenue.
+        const isNoData = c.level === "Sin datos";
+        return (
+          <div
+            key={i}
+            className={[
+              "min-w-[180px] flex-1 rounded-xl border px-4 py-3",
+              isNoData ? "border-dashed bg-gray-50/60" : "border-line",
+            ].join(" ")}
+          >
+            <p className={`font-semibold ${tone[c.tone]}`}>{c.level}</p>
+            <p className="mt-0.5 text-ink-2">{c.desc}</p>
+          </div>
+        );
+      })}
     </div>
   );
 };
 
-const pipeline = ({ block }) => {
+const pipeline = ({ block, Icons }) => {
   const tone = {
     b: "bg-[#f7efe6] text-[#a06a3a]",
     s: "bg-[#eef0f5] text-[#5b6070]",
     g: "bg-primary-50 text-primary-600",
   };
+  // Botón/enlace por capa, coherente con el color de cada capa.
+  const btnTone = {
+    b: "border-[#e3d3c0] text-[#a06a3a] hover:bg-[#f7efe6] focus-visible:ring-[#a06a3a]/40",
+    s: "border-[#d7dbe4] text-[#5b6070] hover:bg-[#eef0f5] focus-visible:ring-[#5b6070]/40",
+    g: "border-primary-200 text-primary-600 hover:bg-primary-50 focus-visible:ring-primary-500/40",
+  };
+  const Folder = (Icons && Icons.Folder) || (() => null);
+  const ExternalLink = (Icons && Icons.LinkExternal01) || (() => null);
   return (
     <div className="my-5 flex max-w-2xl flex-col gap-2.5">
       {block.layers.map((l, i) => (
@@ -125,9 +158,21 @@ const pipeline = ({ block }) => {
           <span className={`shrink-0 rounded-md px-2.5 py-1 font-mono text-[0.64rem] font-medium uppercase tracking-widest ${tone[l.tone]}`}>
             {l.tag}
           </span>
-          <div>
+          <div className="min-w-0">
             <h5 className="font-semibold">{l.title}</h5>
             <p className="mt-0.5 text-ink-2">{l.desc}</p>
+            {l.href && (
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-2.5 inline-flex items-center gap-1.5 rounded-lg border bg-white px-3 py-1.5 text-small font-medium transition focus-visible:outline-none focus-visible:ring-2 ${btnTone[l.tone]}`}
+              >
+                <Folder className="h-4 w-4" />
+                Abrir carpeta
+                <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+              </a>
+            )}
           </div>
         </div>
       ))}

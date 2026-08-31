@@ -15,8 +15,13 @@ function slugify(text) {
 export default function TableOfContents({ items = [] }) {
   const [active, setActive] = useState("");
 
+  // Cada item puede ser un string (se slugifica) o un objeto {label, id}.
+  const entries = items.map((it) =>
+    typeof it === "string" ? { label: it, id: slugify(it) } : it
+  );
+
   useEffect(() => {
-    const ids = items.map(slugify);
+    const ids = entries.map((e) => e.id);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -32,7 +37,7 @@ export default function TableOfContents({ items = [] }) {
     return () => observer.disconnect();
   }, [items]);
 
-  if (!items.length) return null;
+  if (!entries.length) return null;
 
   return (
     <aside className="hidden w-60 shrink-0 py-14 pr-8 xl:block">
@@ -42,13 +47,12 @@ export default function TableOfContents({ items = [] }) {
           En esta página
         </p>
         <ul className="flex flex-col gap-1.5 border-l border-line">
-          {items.map((item) => {
-            const id = slugify(item);
-            const isActive = active === id;
+          {entries.map((entry) => {
+            const isActive = active === entry.id;
             return (
-              <li key={id}>
+              <li key={entry.id}>
                 <a
-                  href={`#${id}`}
+                  href={`#${entry.id}`}
                   className={[
                     "-ml-px block border-l-2 py-1 pl-4 text-sm transition",
                     isActive
@@ -56,7 +60,7 @@ export default function TableOfContents({ items = [] }) {
                       : "border-transparent text-ink-3 hover:border-line hover:text-ink",
                   ].join(" ")}
                 >
-                  {item}
+                  {entry.label}
                 </a>
               </li>
             );

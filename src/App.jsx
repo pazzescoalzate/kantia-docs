@@ -4,6 +4,8 @@ import Sidebar from "./components/Sidebar.jsx";
 import Header from "./components/Header.jsx";
 import TableOfContents from "./components/TableOfContents.jsx";
 import Page from "./components/Page.jsx";
+import InvestigacionesIndex from "./components/InvestigacionesIndex.jsx";
+import InvestigacionDetalle from "./components/InvestigacionDetalle.jsx";
 import { CONTENT, NAV } from "./data/content.js";
 import { Menu02, XClose } from "@untitledui/icons";
 import logo from "./assets/logo.png";
@@ -13,7 +15,7 @@ function DocPage() {
   const key = section || "introduccion";
   const data = CONTENT[key];
 
-  if (!data) return <Navigate to="/introduccion" replace />;
+  if (!data) return <Navigate to="/" replace />;
 
   return (
     <div className="mx-auto flex max-w-[1400px] gap-0">
@@ -52,9 +54,15 @@ export default function App() {
         />
         <div className="min-w-0 flex-1">
           <Routes>
-            <Route path="/" element={<Navigate to="/introduccion" replace />} />
+            {/* La introducción vive en la raíz */}
+            <Route path="/" element={<DocPage />} />
+            {/* Ruta antigua: redirige a "/" para no romper enlaces guardados */}
+            <Route path="/introduccion" element={<Navigate to="/" replace />} />
+            {/* Investigaciones: catálogo (índice) + página propia por id */}
+            <Route path="/investigaciones" element={<InvestigacionesIndex />} />
+            <Route path="/investigaciones/:id" element={<InvestigacionDetalle />} />
             <Route path="/:section" element={<DocPage />} />
-            <Route path="*" element={<Navigate to="/introduccion" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>
       </div>
